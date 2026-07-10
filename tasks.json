@@ -1,0 +1,28 @@
+{
+  "tasks": [
+    {
+      "id": "f8464d0b",
+      "title": "Start writing Research Project",
+      "description": "Read articles on my Area of interest and start formulating research topic",
+      "priority": 3,
+      "status": "pending",
+      "created_at": "2026-07-10T15:31:26.782947",
+      "updated_at": "2026-07-10T15:31:26.782947",
+      "due_date": "2026-07-11"
+    },
+    {
+      "id": "e7b28c42",
+      "title": "Finish Rental Management System",
+      "description": "Complete rental management system project",
+      "priority": 4,
+      "status": "in_progress",
+      "created_at": "2026-07-10T15:32:48.965278",
+      "updated_at": "2026-07-10T15:32:48.965278",
+      "due_date": "2026-07-11"
+    }
+  ],
+  "metadata": {
+    "updated": "2026-07-10T15:49:28.998655",
+    "total_tasks": 2
+  }
+}
