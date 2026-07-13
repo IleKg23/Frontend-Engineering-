@@ -1,0 +1,8 @@
+click==8.1.7
+rich==13.7.0
+prompt-toolkit==3.0.43
+sqlalchemy==2.0.25
+sqlalchemy-utils==0.41.1
+python-dotenv==1.0.0
+markdown==3.5.2
+dataclasses-json==0.6.1

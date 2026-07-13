@@ -1,0 +1,101 @@
+﻿# ============================================
+# Python - General
+# ============================================
+__pycache__/
+*.py[cod]
+*.class
+*.so
+.Python
+
+# ============================================
+# Virtual Environments
+# ============================================
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# ============================================
+# Distribution / Packaging
+# ============================================
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# ============================================
+# Testing / Coverage
+# ============================================
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+.mypy_cache/
+
+# ============================================
+# Databases (SQLite)
+# ============================================
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+.productivity_suite/
+
+# ============================================
+# IDE / Editor
+# ============================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ============================================
+# Environment / Secrets
+# ============================================
+.env
+.env.local
+.env.*.local
+
+# ============================================
+# Logs
+# ============================================
+*.log
+logs/
+
+# ============================================
+# OS Junk
+# ============================================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ============================================
+# Project Specific
+# ============================================
+# TaskFlow
+tasks.json.backup
+
+# Productivity Suite
+.productivity_suite/

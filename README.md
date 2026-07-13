@@ -1,34 +1,37 @@
-# TaskFlow - Task Management Application
+﻿# Frontend Engineering Projects 🖤
 
-## 🌟 Overview
-TaskFlow is a command-line task management application built with pure Python. It shows object-oriented design, data persistence, and clean user interface design.
+Welcome to my collection of engineering projects!
 
-**Author**: Keatlegile Kgaboesele 
-**Language**: Python 3.8+  
-**Libraries Used**: None (pure Python only)  
-**Data Storage**: JSON file persistence  
+## Projects
 
-## ✨ Features
-- **Task Management** - Create, read, update, and delete tasks
-- **Status Tracking** - Pending, In Progress, Completed
-- **Priority Levels** - Low, Medium, High, Urgent
-- **Smart Search** - Find tasks by title or description
-- **Statistics** - Track productivity with visual indicators
-- **Color Output** - Color-coded terminal interface
-- **Data Persistence** - JSON file storage with automatic backups
-- **Export Function** - Export tasks to text file
+### 1. [TaskFlow](./TaskFlow/)
+A command-line task management application built with pure Python.
+- Object-oriented design
+- Data persistence with JSON
+- Clean CLI interface
 
-## 🚀 Installation
+### 2. [Productivity Suite CLI](./productivity-suite-cli/)
+A comprehensive CLI productivity ecosystem with:
+- 📝 Notes with Markdown and tags
+- ✅ Tasks with priorities and due dates
+- ⏱️ Pomodoro timer with statistics
+- 📊 Multi-project tracking
 
-### Prerequisites
-- Python 3.8 or higher
-- Terminal/Command Prompt
+Built with Python, Click, Rich, SQLAlchemy, and SQLite.
 
-### Quick Start
-```bash
-# Clone the repository
-git clone https://github.com/yourusername/TaskFlow.git
-cd TaskFlow
+---
 
-# Run the application
-python taskflow.py
+## About Me
+
+I'm Keatlegile Kgaboesele, a software engineer passionate about building clean, functional, and beautiful applications.
+
+- 🎓 Qualifications in Information Technology
+- 💻 Specializing in System Development
+- 🌍 Based in South Africa
+
+---
+
+## Contact
+
+- GitHub: [IleKg23](https://github.com/IleKg23)
+- Email: keatlegile23.dev@protonmail.com
