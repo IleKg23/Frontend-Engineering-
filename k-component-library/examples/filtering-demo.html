@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Filtering Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f0f2f5;
+            padding: 2rem;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 1rem;
+            padding: 2.5rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            font-size: 1.75rem;
+            color: #1a1a2e;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            color: #6b7280;
+            margin-bottom: 2rem;
+        }
+
+        /* Controls */
+        .controls {
+            display: flex;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.5rem 1.25rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: #3b82f6;
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+
+        .btn-secondary {
+            background: #e5e7eb;
+            color: #374151;
+        }
+
+        .btn-secondary:hover {
+            background: #d1d5db;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Stats */
+        .stats {
+            padding: 0.75rem 1rem;
+            background: #f3f4f6;
+            border-radius: 0.5rem;
+            margin-bottom: 1.5rem;
+            color: #6b7280;
+            font-size: 0.95rem;
+        }
+
+        .stats strong {
+            color: #1a1a2e;
+        }
+
+        .stats .highlight {
+            color: #3b82f6;
+            font-weight: 600;
+        }
+
+        /* Filter Section */
+        .filter-section {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-section input,
+        .filter-section select {
+            padding: 0.625rem 1rem;
+            border: 2px solid #d1d5db;
+            border-radius: 0.5rem;
+            font-size: 0.95rem;
+            flex: 1;
+            min-width: 200px;
+            transition: all 0.3s ease;
+            background: #fafafa;
+        }
+
+        .filter-section input:focus,
+        .filter-section select:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+            background: white;
+        }
+
+        /* Results Grid */
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            min-height: 200px;
+        }
+
+        .result-item {
+            background: #fafafa;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.75rem;
+            padding: 1.25rem;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .result-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            border-color: #3b82f6;
+        }
+
+        .result-item .title {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #1a1a2e;
+            margin-bottom: 0.4rem;
+        }
+
+        .result-item .details {
+            font-size: 0.9rem;
+            color: #6b7280;
+            line-height: 1.5;
+        }
+
+        .result-item .tags {
+            margin-top: 0.75rem;
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .result-item .tag {
+            background: #e5e7eb;
+            padding: 0.2rem 0.7rem;
+            border-radius: 1rem;
+            font-size: 0.7rem;
+            color: #6b7280;
+            font-weight: 500;
+        }
+
+        .result-item .tag.primary {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .result-item .rating {
+            display: flex;
+            gap: 0.1rem;
+        }
+
+        .result-item .rating .star {
+            color: #f59e0b;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 3rem;
+            color: #6b7280;
+            grid-column: 1 / -1;
+        }
+
+        .no-results .icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .no-results h3 {
+            color: #1a1a2e;
+            margin-bottom: 0.25rem;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .filter-section {
+                flex-direction: column;
+            }
+
+            .filter-section input,
+            .filter-section select {
+                min-width: 100%;
+            }
+
+            .results-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 Dynamic Filtering</h1>
+        <p class="subtitle">Fast search with multi-criteria filtering</p>
+
+        <div class="controls">
+            <button class="btn" id="addDataBtn">➕ Add 5 More</button>
+            <button class="btn btn-secondary" id="resetDataBtn">🔄 Reset</button>
+            <button class="btn btn-secondary" id="sortNameBtn">📊 Sort by Name</button>
+        </div>
+
+        <div class="stats" id="stats">
+            <strong>Total:</strong> <span id="totalCount">0</span> items &nbsp;|&nbsp;
+            <strong>Showing:</strong> <span class="highlight" id="showingCount">0</span> results &nbsp;|&nbsp;
+            <strong>Filter Time:</strong> <span id="filterTime">0</span>ms
+        </div>
+
+        <div class="filter-section">
+            <input type="text" id="searchInput" placeholder="🔍 Search by name, category, or author...">
+            <select id="categoryFilter">
+                <option value="">All Categories</option>
+                <option value="Book">📚 Book</option>
+                <option value="Tutorial">📖 Tutorial</option>
+                <option value="Design">🎨 Design</option>
+                <option value="Article">📰 Article</option>
+                <option value="Guide">📋 Guide</option>
+            </select>
+        </div>
+
+        <div class="results-grid" id="resultsGrid">
+            <!-- Results render here -->
+        </div>
+    </div>
+
+    <script>
+        // ============================================
+        // COMPLETE FILTER ENGINE WITH VISUAL FEEDBACK
+        // ============================================
+
+        // Sample data
+        let allData = [
+            { id: 1, name: "JavaScript Mastery", category: "Book", author: "Keatlegile Kgaboesele", year: 2024, rating: 5 },
+            { id: 2, name: "Web Components Guide", category: "Tutorial", author: "Keatlegile Kgaboesele", year: 2023,
+            rating: 4 },
+            { id: 3, name: "CSS Artistry", category: "Design", author: "Keatlegile Kgaboesele", year: 2024, rating: 5 },
+            { id: 4, name: "React vs Vanilla", category: "Article", author: "Keatlegile Kgaboesele", year: 2023,
+            rating: 4 },
+            { id: 5, name: "Accessibility First", category: "Guide", author: "Keatlegile Kgaboesele", year: 2024,
+            rating: 5 },
+            { id: 6, name: "Modern CSS Patterns", category: "Book", author: "Keatlegile Kgaboesele", year: 2023,
+            rating: 4 },
+            { id: 7, name: "Web Performance Optimization", category: "Tutorial", author: "Keatlegile Kgaboesele",
+                year: 2024, rating: 5 },
+            { id: 8, name: "Design Systems 101", category: "Guide", author: "Keatlegile Kgaboesele", year: 2023,
+            rating: 4 },
+            { id: 9, name: "Testing JavaScript", category: "Article", author: "Keatlegile Kgaboesele", year: 2024,
+            rating: 3 },
+            { id: 10, name: "State Management", category: "Book", author: "Keatlegile Kgaboesele", year: 2023, rating: 4 }
+        ];
+
+        let filteredData = [...allData];
+        let sortField = null;
+        let sortOrder = 'asc';
+        let dataIdCounter = 11;
+
+        // DOM Elements
+        const resultsGrid = document.getElementById('resultsGrid');
+        const searchInput = document.getElementById('searchInput');
+        const categoryFilter = document.getElementById('categoryFilter');
+        const totalCount = document.getElementById('totalCount');
+        const showingCount = document.getElementById('showingCount');
+        const filterTime = document.getElementById('filterTime');
+
+        // Render function
+        function renderResults(data) {
+            if (data.length === 0) {
+                resultsGrid.innerHTML = `
+                    <div class="no-results">
+                        <div class="icon">🔍</div>
+                        <h3>No results found</h3>
+                        <p>Try adjusting your filters</p>
+                    </div>
+                `;
+                return;
+            }
+
+            resultsGrid.innerHTML = data.map(item => `
+                <div class="result-item" onclick="alert('📌 ${item.name}\\n\\nCategory: ${item.category}\\nAuthor: ${item.author}\\nYear: ${item.year}\\nRating: ${'⭐'.repeat(item.rating)}')">
+                    <div class="title">${item.name}</div>
+                    <div class="details">
+                        ${item.category} • ${item.author} • ${item.year}
+                    </div>
+                    <div class="tags">
+                        <span class="tag primary">${item.category}</span>
+                        <span class="tag">${'⭐'.repeat(item.rating)}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Filter function
+        function filterData() {
+            const startTime = performance.now();
+
+            const searchTerm = searchInput.value.toLowerCase().trim();
+            const category = categoryFilter.value;
+
+            filteredData = allData.filter(item => {
+                // Search
+                if (searchTerm) {
+                    const matches = item.name.toLowerCase().includes(searchTerm) ||
+                        item.category.toLowerCase().includes(searchTerm) ||
+                        item.author.toLowerCase().includes(searchTerm);
+                    if (!matches) return false;
+                }
+
+                // Category
+                if (category && item.category !== category) return false;
+
+                return true;
+            });
+
+            // Sort
+            if (sortField) {
+                filteredData.sort((a, b) => {
+                    const aVal = a[sortField];
+                    const bVal = b[sortField];
+                    if (typeof aVal === 'string') {
+                        return sortOrder === 'asc' ? aVal.localeCompare(bVal) : bVal.localeCompare(aVal);
+                    }
+                    return sortOrder === 'asc' ? aVal - bVal : bVal - aVal;
+                });
+            }
+
+            const endTime = performance.now();
+            filterTime.textContent = Math.round(endTime - startTime);
+
+            // Update stats
+            totalCount.textContent = allData.length;
+            showingCount.textContent = filteredData.length;
+
+            // Render
+            renderResults(filteredData);
+
+            console.log(`🔍 Filtered ${filteredData.length} results in ${Math.round(endTime - startTime)}ms`);
+        }
+
+        // Generate more data
+        function generateMoreData(count) {
+            const categories = ['Book', 'Tutorial', 'Design', 'Article', 'Guide'];
+            const names = [
+                'TypeScript Deep Dive', 'GraphQL Fundamentals', 'Microservices Architecture',
+                'Cloud Native Development', 'DevOps Best Practices', 'React Native Guide',
+                'Vue.js Mastery', 'Angular Advanced', 'Docker Essentials', 'Kubernetes 101',
+                'Machine Learning Basics', 'Data Structures', 'Algorithms Explained',
+                'System Design', 'API Design Patterns'
+            ];
+
+            const newData = [];
+            for (let i = 0; i < count; i++) {
+                newData.push({
+                    id: dataIdCounter++,
+                    name: names[i % names.length] + (i >= names.length ? ` ${Math.ceil(i / names.length)}` : ''),
+                    category: categories[i % categories.length],
+                    author: 'Keatlegile Kgaboesele',
+                    year: 2020 + (i % 5),
+                    rating: 3 + (i % 3)
+                });
+            }
+            return newData;
+        }
+
+        // Event Listeners
+        searchInput.addEventListener('input', filterData);
+        categoryFilter.addEventListener('change', filterData);
+
+        // Add Data
+        document.getElementById('addDataBtn').addEventListener('click', function() {
+            const newData = generateMoreData(5);
+            allData = [...allData, ...newData];
+            filterData();
+            console.log(`➕ Added 5 items. Total: ${allData.length}`);
+        });
+
+        // Reset Data
+        document.getElementById('resetDataBtn').addEventListener('click', function() {
+            allData = [
+                { id: 1, name: "JavaScript Mastery", category: "Book", author: "Keatlegile Kgaboesele", year: 2024,
+                    rating: 5 },
+                { id: 2, name: "Web Components Guide", category: "Tutorial", author: "Keatlegile Kgaboesele",
+                    year: 2023, rating: 4 },
+                { id: 3, name: "CSS Artistry", category: "Design", author: "Keatlegile Kgaboesele", year: 2024,
+                    rating: 5 },
+                { id: 4, name: "React vs Vanilla", category: "Article", author: "Keatlegile Kgaboesele", year: 2023,
+                    rating: 4 },
+                { id: 5, name: "Accessibility First", category: "Guide", author: "Keatlegile Kgaboesele", year: 2024,
+                    rating: 5 },
+                { id: 6, name: "Modern CSS Patterns", category: "Book", author: "Keatlegile Kgaboesele", year: 2023,
+                    rating: 4 },
+                { id: 7, name: "Web Performance Optimization", category: "Tutorial", author: "Keatlegile Kgaboesele",
+                    year: 2024, rating: 5 },
+                { id: 8, name: "Design Systems 101", category: "Guide", author: "Keatlegile Kgaboesele", year: 2023,
+                    rating: 4 },
+                { id: 9, name: "Testing JavaScript", category: "Article", author: "Keatlegile Kgaboesele", year: 2024,
+                    rating: 3 },
+                { id: 10, name: "State Management", category: "Book", author: "Keatlegile Kgaboesele", year: 2023,
+                    rating: 4 }
+            ];
+            dataIdCounter = 11;
+            searchInput.value = '';
+            categoryFilter.value = '';
+            sortField = null;
+            filterData();
+            console.log('🔄 Reset to original data');
+        });
+
+        // Sort by Name
+        document.getElementById('sortNameBtn').addEventListener('click', function() {
+            if (sortField === 'name') {
+                sortOrder = sortOrder === 'asc' ? 'desc' : 'asc';
+            } else {
+                sortField = 'name';
+                sortOrder = 'asc';
+            }
+            filterData();
+            console.log(`📊 Sorting by name: ${sortOrder}`);
+        });
+
+        // Initial render
+        filterData();
+        console.log('✅ Filter engine ready!');
+        console.log('📝 Try searching, filtering, or sorting the data.');
+    </script>
+</body>
+</html>

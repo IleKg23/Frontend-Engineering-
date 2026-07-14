@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Theme Switcher Demo</title>
+    <style>
+       
+        :root {
+            --bg-color: #f0f2f5;
+            --text-color: #1a1a2e;
+            --card-bg: #ffffff;
+            --border-color: #d1d5db;
+            --primary-color: #3b82f6;
+            --text-muted: #6b7280;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.1);
+            --transition: 0.3s ease;
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #0f0f1a;
+            --text-color: #e5e7eb;
+            --card-bg: #1a1a2e;
+            --border-color: #374151;
+            --primary-color: #60a5fa;
+            --text-muted: #9ca3af;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: background var(--transition), color var(--transition), border-color var(--transition), box-shadow var(--transition);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg-color);
+            color: var(--text-color);
+            padding: 2rem;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        h1 {
+            font-size: 1.75rem;
+            color: var(--text-color);
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .theme-buttons {
+            display: flex;
+            gap: 0.5rem;
+            background: var(--border-color);
+            padding: 0.25rem;
+            border-radius: 2rem;
+        }
+
+        .theme-btn {
+            padding: 0.5rem 1.25rem;
+            border: none;
+            border-radius: 1.5rem;
+            background: transparent;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all var(--transition);
+        }
+
+        .theme-btn:hover {
+            color: var(--text-color);
+        }
+
+        .theme-btn.active {
+            background: var(--card-bg);
+            color: var(--text-color);
+            box-shadow: var(--shadow);
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-hover);
+        }
+
+        .card h2 {
+            margin-bottom: 0.5rem;
+            color: var(--text-color);
+        }
+
+        .card p {
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .theme-status {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .status-item {
+            padding: 1rem;
+            background: var(--bg-color);
+            border-radius: 0.5rem;
+            text-align: center;
+        }
+
+        .status-item .label {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 0.25rem;
+        }
+
+        .status-item .value {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        .status-item .value.active-theme {
+            color: var(--primary-color);
+        }
+
+        .color-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .color-swatch {
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+
+        .color-swatch .label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--text-color);
+            margin-bottom: 0.15rem;
+        }
+
+        .color-swatch .value {
+            font-size: 0.7rem;
+            opacity: 0.7;
+            color: var(--text-muted);
+        }
+
+        .ui-row {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin: 0.75rem 0;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 1rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .badge-success {
+            background: #22c55e;
+        }
+
+        .badge-danger {
+            background: #ef4444;
+        }
+
+        .badge-warning {
+            background: #f59e0b;
+        }
+
+        .btn {
+            padding: 0.5rem 1.5rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all var(--transition);
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--border-color);
+            color: var(--text-color);
+        }
+
+        .btn-secondary:hover {
+            background: var(--text-muted);
+            color: var(--card-bg);
+        }
+
+        .btn-success {
+            background: #22c55e;
+        }
+
+        .btn-danger {
+            background: #ef4444;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 0.6rem;
+            background: var(--border-color);
+            border-radius: 1rem;
+            overflow: hidden;
+            margin: 0.5rem 0;
+        }
+
+        .progress-bar .fill {
+            height: 100%;
+            border-radius: 1rem;
+            transition: width 0.6s ease, background var(--transition);
+        }
+
+        @media (max-width: 640px) {
+            .header {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .theme-status {
+                grid-template-columns: 1fr;
+            }
+
+            .theme-buttons {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .color-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div>
+                <h1>🎨 Theme Switcher</h1>
+                <p class="subtitle">Click the buttons below to change the theme instantly</p>
+            </div>
+            <div class="theme-buttons">
+                <button class="theme-btn active" data-theme="light" onclick="setTheme('light')">☀️ Light</button>
+                <button class="theme-btn" data-theme="dark" onclick="setTheme('dark')">🌙 Dark</button>
+                <button class="theme-btn" data-theme="system" onclick="setTheme('system')">💻 System</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Current Theme Status</h2>
+            <p>See the theme change in real-time</p>
+
+            <div class="theme-status">
+                <div class="status-item">
+                    <span class="label">Active Theme</span>
+                    <span class="value active-theme" id="activeThemeDisplay">light</span>
+                </div>
+                <div class="status-item">
+                    <span class="label">System Preference</span>
+                    <span class="value" id="systemPrefDisplay">detecting...</span>
+                </div>
+                <div class="status-item">
+                    <span class="label">Stored in localStorage</span>
+                    <span class="value" id="storedThemeDisplay">none</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Color Palette</h2>
+            <p>CSS variables adapting to the current theme</p>
+
+            <div class="color-grid">
+                <div class="color-swatch" style="background: var(--primary-color); color: white;">
+                    <span class="label">Primary</span>
+                    <span class="value">--primary-color</span>
+                </div>
+                <div class="color-swatch" style="background: var(--bg-color); border-color: var(--border-color);">
+                    <span class="label">Background</span>
+                    <span class="value">--bg-color</span>
+                </div>
+                <div class="color-swatch" style="background: var(--card-bg); border-color: var(--border-color);">
+                    <span class="label">Card BG</span>
+                    <span class="value">--card-bg</span>
+                </div>
+                <div class="color-swatch" style="background: var(--border-color);">
+                    <span class="label">Border</span>
+                    <span class="value">--border-color</span>
+                </div>
+                <div class="color-swatch" style="background: var(--text-color); color: var(--bg-color);">
+                    <span class="label">Text</span>
+                    <span class="value">--text-color</span>
+                </div>
+                <div class="color-swatch" style="background: var(--text-muted); color: var(--bg-color);">
+                    <span class="label">Muted</span>
+                    <span class="value">--text-muted</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>UI Components</h2>
+            <p>All elements adapt to the current theme</p>
+
+            <div class="ui-row">
+                <span class="badge">Default</span>
+                <span class="badge badge-success">Success</span>
+                <span class="badge badge-danger">Error</span>
+                <span class="badge badge-warning">Warning</span>
+            </div>
+
+            <div class="progress-bar">
+                <div class="fill" style="width: 75%; background: var(--primary-color);"></div>
+            </div>
+            <div class="progress-bar">
+                <div class="fill" style="width: 45%; background: #22c55e;"></div>
+            </div>
+            <div class="progress-bar">
+                <div class="fill" style="width: 30%; background: #ef4444;"></div>
+            </div>
+
+            <div class="ui-row">
+                <button class="btn">Primary</button>
+                <button class="btn btn-success">Success</button>
+                <button class="btn btn-danger">Danger</button>
+                <button class="btn btn-secondary">Secondary</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+
+        const STORAGE_KEY = 'k-theme';
+        const activeThemeDisplay = document.getElementById('activeThemeDisplay');
+        const storedThemeDisplay = document.getElementById('storedThemeDisplay');
+        const systemPrefDisplay = document.getElementById('systemPrefDisplay');
+
+        function getSystemTheme() {
+            return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+
+        function setTheme(themeName) {
+            let resolvedTheme = themeName;
+            if (themeName === 'system') {
+                resolvedTheme = getSystemTheme();
+            }
+
+            document.documentElement.setAttribute('data-theme', resolvedTheme);
+
+            const displayName = themeName === 'system' ? `System (${resolvedTheme})` : resolvedTheme;
+            activeThemeDisplay.textContent = displayName;
+
+            document.querySelectorAll('.theme-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.theme === themeName);
+            });
+
+            localStorage.setItem(STORAGE_KEY, themeName);
+            storedThemeDisplay.textContent = themeName;
+        }
+
+        function initTheme() {
+            const systemTheme = getSystemTheme();
+            systemPrefDisplay.textContent = systemTheme === 'dark' ? 'Dark' : 'Light';
+
+            const savedTheme = localStorage.getItem(STORAGE_KEY) || 'light';
+            storedThemeDisplay.textContent = savedTheme;
+
+            setTheme(savedTheme);
+        }
+
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(e) {
+            const theme = e.matches ? 'dark' : 'light';
+            systemPrefDisplay.textContent = theme === 'dark' ? 'Dark' : 'Light';
+
+            if (localStorage.getItem(STORAGE_KEY) === 'system') {
+                setTheme('system');
+            }
+        });
+
+        window.setTheme = setTheme;
+        initTheme();
+    </script>
+</body>
+</html>

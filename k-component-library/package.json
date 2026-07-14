@@ -1,0 +1,22 @@
+{
+  "name": "k-vanilla-components",
+  "version": "1.0.0",
+  "description": "A lightweight, zero-dependency JavaScript component library built with pure Vanilla JS",
+  "main": "src/index.js",
+  "scripts": {
+    "serve": "python3 -m http.server 8000",
+    "serve-windows": "http-server -p 8000"
+  },
+  "keywords": [
+    "vanilla-js",
+    "web-components",
+    "javascript",
+    "ui-library",
+    "form-validation",
+    "modal",
+    "filter",
+    "theme-switcher"
+  ],
+  "author": "Keatlegile Kgaboesele",
+  "license": "MIT"
+}
